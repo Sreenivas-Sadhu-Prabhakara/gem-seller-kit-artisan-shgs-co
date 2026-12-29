@@ -260,3 +260,20 @@ func TestParamsValidate(t *testing.T) {
 		}
 	}
 }
+
+// A Udyam Assist certificate counts as Udyam registration for priority-sector
+// lending only (S.O. 1296(E), 20 March 2023). Offering it as the route to the
+// procurement benefits would let an informal SHG answer "registered" and see
+// the EMD and price-match rows met on a certificate that gives neither.
+func TestUdyamAssistIsNotOfferedAsTheRouteToTheBenefits(t *testing.T) {
+	u := item(t, BuildMap(goodProfile(), goodTender(), DefaultParams()), "udyam")
+	r, _ := RuleByID("udyam")
+	for _, text := range []string{u.Gives, r.Says} {
+		if strings.Contains(text, "can use the Udyam Assist Platform") {
+			t.Errorf("Udyam Assist is offered as a route to the benefits: %q", text)
+		}
+		if !strings.Contains(text, "priority-sector lending only") || !strings.Contains(text, "S.O. 1296(E)") {
+			t.Errorf("the limit of a Udyam Assist certificate is not stated with its source: %q", text)
+		}
+	}
+}

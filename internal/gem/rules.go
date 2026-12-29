@@ -22,8 +22,8 @@ const (
 // Rules is every rule the tool uses, in one list.
 func Rules() []Rule {
 	return []Rule{
-		{"udyam", "Benefits of the Public Procurement Policy go to MSEs registered on Udyam. Registration is free, only on udyamregistration.gov.in; informal micro units can use the Udyam Assist Platform.",
-			"Ministry of MSME FAQ on the PPP for MSEs Order 2012, 27 January 2022, Q3, Q19, Q26; S.O. 1364(E) of 2025", pppFAQ, "2026-12-29", true},
+		{"udyam", "Benefits of the Public Procurement Policy go to MSEs registered on Udyam. Registration is free, only on udyamregistration.gov.in. A Udyam Assist certificate (for informal micro units) counts as Udyam registration for priority-sector lending only (S.O. 1296(E), 20 March 2023); this tool found nothing saying it gives these benefits.",
+			"Ministry of MSME FAQ on the PPP for MSEs Order 2012, 27 January 2022, Q3, Q19, Q26; S.O. 1364(E) of 2025; S.O. 1296(E) of 20 March 2023, as quoted in the RBI circular on formalising informal micro enterprises on the Udyam Assist Platform", pppFAQ, "2026-12-29", true},
 		{"class", "A unit is micro, small or medium only when it is within both the investment and the turnover limit of the class; export sales are left out of turnover.",
 			"S.O. 1364(E), 21 March 2025, in force from 1 April 2025", udyamURL, "2026-12-22", true},
 		{"medium-out", "Medium enterprises do not get the Public Procurement Policy benefits; the policy is for micro and small enterprises.",

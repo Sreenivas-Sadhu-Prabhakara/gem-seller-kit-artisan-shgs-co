@@ -57,6 +57,9 @@ func OpenStore(path string) (*Store, error) {
 	if err := loaded.Params.Validate(); err != nil {
 		return nil, fmt.Errorf("the figures in the data file %s do not hold together (%v): fix them in the file or restore your backup", absolute, err)
 	}
+	if err := loaded.Check(); err != nil {
+		return nil, fmt.Errorf("the data file %s does not hold together (%v): fix it in the file or restore your backup", absolute, err)
+	}
 	loaded.Normalise()
 	s.data = loaded
 	return s, nil

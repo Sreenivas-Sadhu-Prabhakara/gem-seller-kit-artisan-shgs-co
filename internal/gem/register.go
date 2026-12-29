@@ -219,6 +219,23 @@ func (d *Data) ProductRows() []ProductRow {
 	return rows
 }
 
+// Check refuses a loaded kit whose bids would be read wrongly: an unknown
+// status reads as "submitted" and hides a missed deadline, and two bids with
+// one id would let an edit or a delete land on the wrong one.
+func (d *Data) Check() error {
+	seen := map[string]bool{}
+	for _, b := range d.Bids {
+		if !b.Status.valid() {
+			return fmt.Errorf("bid %q has the unknown status %q", b.Number, b.Status)
+		}
+		if seen[b.ID] {
+			return fmt.Errorf("two bids have the id %q", b.ID)
+		}
+		seen[b.ID] = true
+	}
+	return nil
+}
+
 // FindBid returns the bid with this id, or nil.
 func (d *Data) FindBid(id string) *Bid {
 	for i := range d.Bids {

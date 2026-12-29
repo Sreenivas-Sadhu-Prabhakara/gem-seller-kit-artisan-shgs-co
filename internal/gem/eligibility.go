@@ -305,7 +305,7 @@ func BuildMap(p Profile, t *Tender, params Params) Map {
 
 	// Udyam
 	udyam := Item{ID: "udyam", Title: "Udyam registration",
-		Gives:      "The registration every Public Procurement Policy benefit below depends on. It is free: register only on udyamregistration.gov.in and pay nobody for it. Informal micro units can use the Udyam Assist Platform.",
+		Gives:      "The registration every Public Procurement Policy benefit below depends on. It is free: register only on udyamregistration.gov.in and pay nobody for it. A Udyam Assist certificate is not the same: it counts as Udyam registration for priority-sector lending only (S.O. 1296(E), 20 March 2023), so answer yes only for a Udyam Registration Certificate.",
 		Conditions: []Cond{yesCond(p.Udyam, "Registered on Udyam", "udyam")},
 		Needs:      []string{"Udyam Registration Certificate"}}
 	udyam.Standing = standing(udyam.Conditions)

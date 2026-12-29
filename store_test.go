@@ -18,6 +18,9 @@ func TestDamagedDataFilesAreRefused(t *testing.T) {
 		"cut off":  `{"version":1,"bids":[{"number":"GEM/2026/B/1"`,
 		"newer":    `{"version":2}`,
 		"bad rate": `{"version":1,"params":{"chargeRateBP":3000,"microInvestPaise":1,"smallInvestPaise":2,"mediumInvestPaise":3,"microTurnoverPaise":1,"smallTurnoverPaise":2,"mediumTurnoverPaise":3}}`,
+		// an unknown status would read as "submitted" and hide a missed deadline
+		"bad status": `{"version":1,"bids":[{"id":"a1","number":"GEM/2026/B/1","deadline":"2026-12-01T15:00:00+05:30","status":"watchng"}]}`,
+		"same id":    `{"version":1,"bids":[{"id":"a1","number":"GEM/2026/B/1","deadline":"2026-12-01T15:00:00+05:30","status":"watching"},{"id":"a1","number":"GEM/2026/B/2","deadline":"2026-12-01T15:00:00+05:30","status":"watching"}]}`,
 	}
 	for name, body := range cases {
 		path := filepath.Join(dir, strings.ReplaceAll(name, " ", "-")+".json")
