@@ -1,0 +1,90 @@
+/* GeM Seller Kit — the components the shared kit does not carry. Built on the
+   kit's own tokens so light and dark both work without a second palette. */
+
+.tabs { margin: 18px 0; flex-wrap: wrap; }
+.panel { margin-bottom: 22px; }
+.panel h3.sub { margin: 26px 0 6px; font-size: .98rem; }
+.panel p.hint { font-size: .85rem; color: var(--ink-3); max-width: 72ch; margin: 0 0 12px; }
+
+.flash { font-size: .88rem; border-radius: 8px; padding: 10px 14px; margin: 0 0 16px;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); }
+.flash[data-level="bad"] { border-left: 3px solid var(--bad); color: var(--bad); }
+.flash[data-level="ok"] { border-left: 3px solid var(--ok); color: var(--ok); }
+.empty { font-size: .9rem; color: var(--ink-2); border: 1px dashed var(--line-2); border-radius: 8px; padding: 12px 14px; }
+
+.row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.btnfield { display: flex; align-items: flex-end; }
+.mono { font-family: var(--mono); overflow-wrap: anywhere; }
+
+/* counts strip */
+.counts { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 16px; }
+.counts .c { flex: 1 1 104px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); padding: 10px 12px; }
+.counts .c .n { font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.counts .c .l { font-size: .72rem; color: var(--ink-2); text-transform: uppercase; letter-spacing: .04em; }
+.counts .c.red { border-left: 3px solid var(--bad); } .counts .c.red .n { color: var(--bad); }
+.counts .c.amber { border-left: 3px solid var(--warn); } .counts .c.amber .n { color: var(--warn); }
+.counts .c.green { border-left: 3px solid var(--ok); } .counts .c.green .n { color: var(--ok); }
+.counts .c.grey { border-left: 3px solid var(--line-2); }
+
+/* chips: the word carries the meaning, the colour only repeats it */
+.chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: .72rem;
+  padding: 3px 8px; border-radius: 6px; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink-2); }
+.chip::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--ink-3); flex: none; }
+.chip.red { color: var(--ink); border-color: var(--bad); } .chip.red::before { background: var(--bad); }
+.chip.amber { color: var(--ink); border-color: var(--warn); } .chip.amber::before { background: var(--warn); }
+.chip.green { color: var(--ink); border-color: var(--ok); } .chip.green::before { background: var(--ok); }
+
+/* a record card: stacked label/value pairs, so nothing is cut off on a phone */
+.rec { border: 1px solid var(--line); border-left: 4px solid var(--line-2); border-radius: var(--radius);
+  background: var(--surface); padding: 14px 16px; margin: 0 0 12px; }
+.rec.red { border-left-color: var(--bad); } .rec.amber { border-left-color: var(--warn); } .rec.green { border-left-color: var(--ok); }
+.rec-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 6px; }
+.rec-head strong { margin-right: auto; overflow-wrap: anywhere; }
+.rec p { font-size: .88rem; color: var(--ink-2); margin: 6px 0; }
+.rec-title { font-weight: 600; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 8px 0; font-size: .86rem; }
+.facts dt { color: var(--ink-3); }
+.facts dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.history summary { cursor: pointer; font-size: .84rem; color: var(--ink-2); }
+.history ul { font-size: .82rem; color: var(--ink-2); padding-left: 18px; }
+
+.conds, .needs, .plist { list-style: none; padding: 0; margin: 8px 0; font-size: .86rem; }
+.conds li { padding: 5px 0; border-top: 1px solid var(--line); color: var(--ink); }
+.cstate { display: inline-block; min-width: 7.5em; font-family: var(--mono); font-size: .74rem; font-weight: 700; text-transform: uppercase; }
+.conds li.ok .cstate { color: var(--ok); }
+.conds li.bad .cstate { color: var(--bad); }
+.conds li.open .cstate { color: var(--warn); }
+.needs li::before { content: "• "; color: var(--ink-3); }
+.plist li { padding: 3px 0; color: var(--ink-2); }
+.needs-h { font-weight: 600; margin-bottom: 0; }
+.outcome { border-left: 3px solid var(--tool); padding-left: 10px; color: var(--ink) !important; }
+.rulerefs, .src { font-size: .78rem !important; color: var(--ink-3) !important; overflow-wrap: anywhere; }
+.rule { border-top: 1px solid var(--line); padding: 10px 0; }
+.rule p { font-size: .86rem; margin: 4px 0; color: var(--ink-2); }
+
+.draft { font-size: .88rem; font-weight: 600; border: 1px solid var(--warn); border-left-width: 4px; border-radius: 8px;
+  padding: 10px 14px; margin: 10px 0; background: var(--surface-2); color: var(--ink); }
+
+fieldset.group { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px 4px; margin: 0 0 14px; min-width: 0; }
+fieldset.group legend { font-size: .86rem; font-weight: 600; padding: 0 6px; color: var(--ink); }
+fieldset.group legend .hint { font-weight: 400; color: var(--ink-3); }
+textarea { width: 100%; font: inherit; font-size: .9rem; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line-2);
+  background: var(--surface); color: var(--ink); box-sizing: border-box; }
+label.check { display: flex; gap: 8px; align-items: center; font-size: .86rem; color: var(--ink-2); margin: 0 0 10px; }
+.param { border-top: 1px solid var(--line); padding-top: 10px; }
+.param .chip { margin: 0 6px 8px 0; }
+#data-file { overflow-wrap: anywhere; white-space: pre-wrap; }
+
+@media (max-width: 620px) {
+  .row2, .row3 { grid-template-columns: 1fr; }
+  .counts .c { flex-basis: calc(50% - 5px); }
+  .facts { grid-template-columns: 1fr; }
+  .facts dt { margin-top: 6px; }
+}
+
+@media print {
+  .tabs, .flash, .btnrow, form, .topbar, .hero, .foot, #panel-catalog > h3.sub:not(:first-of-type), #category-list, #category-empty, #charge-body, .btnfield, #panel-elig > h3.sub:first-of-type { display: none !important; }
+  .panel { border: none; padding: 0; margin: 0; }
+  .rec { break-inside: avoid; }
+  #panel-catalog > p.hint, #panel-elig > p.hint { display: block; }
+}

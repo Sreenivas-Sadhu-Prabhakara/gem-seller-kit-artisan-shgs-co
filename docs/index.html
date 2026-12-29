@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>GeM Seller Kit for Artisan SHGs &amp; Co-ops · Open MSME</title>
+<meta name="description" content="A free, offline tool for handicraft and handloom SHGs, cooperatives and producer companies selling on GeM: build listings against each category's parameters, see which public procurement preferences your answers meet and what each needs, and track bid deadlines and status.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> GeM Seller Kit <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Craft · handicraft and handloom · India</p>
+    <h1>GeM Seller Kit for artisan SHGs and co-ops</h1>
+    <p class="lede">The Government e-Marketplace is a large, cheap channel with a purchase preference for micro and small producers, and artisan groups rarely bid on it: the listings are fiddly, the preferences are hard to read, and the deadlines slip by. This kit puts the three jobs in one place, on your own machine.</p>
+    <div class="who">
+      <span class="pill">Handicraft and handloom SHGs, co-ops, producer companies, NRLM and DAY-NULM mentors</span>
+      <span class="pill reg">Public Procurement Policy for MSEs Order 2012 · GeM</span>
+      <span class="pill">One binary, runs offline</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p><strong>Catalog builder.</strong> You copy a GeM category exactly as GeM shows it: its name, and each specification parameter with its kind (text, number with a unit, or a choice from GeM's list) and whether it is mandatory. The tool then checks every product you file under it: mandatory values missing, a number with a comma or the wrong unit, a choice GeM does not allow (with the look-alike it probably meant), an offer price above the MRP, a missing HSN code, origin or local content. A product is called ready only when nothing blocks it. When you change a category, it tells you which products the change would leave incomplete <em>before</em> it saves.</p>
+    <p><strong>This tool ships no GeM category and no specification list.</strong> GeM's categories change, and we could not source their parameter lists for this release. A list that looked official and was wrong would get your listings rejected; an empty one you fill from the GeM screen will not. A category with no parameters loaded can never make a product ready.</p>
+    <p><strong>Eligibility map.</strong> From your answers about the group (Udyam, investment, turnover and exports, whether you make the goods yourself, SC/ST and women status on your Udyam) and, when you pick one, a bid on your watchlist, it shows each preference with every condition marked met, not met or unanswered, the certificate it needs, and the rule it comes from. Unanswered is never counted as met. Rules we could not source are marked unverified and the printed map says DRAFT.</p>
+    <p><strong>Bid watchlist.</strong> Each bid with its end date and time in IST, how long is left, and where you stand. A bid whose end has passed while you were still preparing it shows as <em>missed</em> at the top, never quietly. Every change of end time (a corrigendum) or status is added to the bid's history with the time you recorded it. It also shows the GeM transaction charge if you win, and, for a CPSE buyer, its duty to settle MSME invoices through TReDS.</p>
+
+    <h2>Worked example (made up)</h2>
+    <p>Every name and number here is invented to show the arithmetic. Do not copy them.</p>
+    <p>A weavers' partnership firm, on Udyam, makes its own sheets. Investment Rs 18,50,000; turnover Rs 1,20,00,000, of which Rs 30,00,000 exports. A central public sector enterprise bids for cotton bed sheets; the bid offers MSE purchase preference, the item is under an NIC code on the firm's Udyam, it is not a works contract or a joint bid. When the bids open, the firm quoted Rs 14,95,000 and the lowest bidder, not an MSE, Rs 13,20,000.</p>
+    <pre tabindex="0">Class      investment Rs 18,50,000      within Rs 2.5 crore    -> micro
+           turnover   Rs 1,20,00,000 - Rs 30,00,000 exports
+                    = Rs 90,00,000      within Rs 10 crore     -> micro
+           the higher of the two decides                       -> micro
+
+Band       L1 Rs 13,20,000 x 1.15 = Rs 15,18,000
+           own Rs 14,95,000 <= Rs 15,18,000                    -> within the band
+           the buyer may offer the firm at least 25% of the tendered value
+           at Rs 13,20,000 (the whole order if it cannot be split);
+           the lowest MSE in the band is asked first
+
+If L1 had been Rs 12,90,000:
+           band Rs 12,90,000 x 1.15 = Rs 14,83,500
+           own Rs 14,95,000 > Rs 14,83,500                     -> outside, no price match
+
+GeM charge on an order of Rs 14,50,000
+           above Rs 10 lakh, so 0.30% of the whole value = Rs 4,350.00
+           kept Rs 14,45,650.00</pre>
+
+    <h2>The rules it uses</h2>
+    <ul>
+      <li><strong>Udyam classification</strong>, S.O. 1364(E) of 21 March 2025, in force from 1 April 2025: micro up to Rs 2.5 crore investment and Rs 10 crore turnover, small up to Rs 25 crore and Rs 100 crore, medium up to Rs 125 crore and Rs 500 crore. Both tests, exports left out. Registration is free on udyamregistration.gov.in only.</li>
+      <li><strong>Public Procurement Policy for Micro and Small Enterprises Order, 2012</strong> (as amended by S.O. 5670(E), 8 November 2018) and the Ministry of MSME's FAQ of 27 January 2022: 25% of central buyers' yearly purchases from MSEs, including 4% from SC/ST-owned and 3% from women-owned MSEs, as yearly targets, not a reservation in any tender; free tender sets and no earnest money, but a performance guarantee is still due; L1 + 15% price matching for at least 25% of the tendered value (the whole order if indivisible) when L1 is not an MSE. Traders, distributors, sole agents, works contracts and joint ventures are outside it; it binds central ministries, departments and CPSEs, not state buyers; the benefit goes only to an MSE registered for the item's NIC code. Medium enterprises get none of it.</li>
+      <li><strong>GeM seller transaction charge</strong>, PIB release of 28 October 2026: nothing up to Rs 10 lakh, 0.30% of the order value above it, a flat Rs 3 lakh above Rs 10 crore. No caution money.</li>
+      <li><strong>TReDS</strong>: CPSEs must settle MSME invoices through TReDS (direction from 30 June 2026; section 15A of the MSMED Act from 15 October 2026).</li>
+    </ul>
+    <p>Marked <strong>unverified</strong> in the tool: what makes an MSE women-owned (the FAQ does not say; the tool relies on the women status on your Udyam), the SC/ST test for cooperatives, producer companies, LLPs and SHGs (the FAQ gives none), Womaniya's requirements, and whether GeM Startup Runway needs DPIIT recognition (sources disagree). Every figure is editable under Rules &amp; figures, and a changed figure is marked as yours.</p>
+
+    <h2>Install &amp; run</h2>
+    <pre tabindex="0"># needs Go 1.25 or later; standard library only
+go build -o gem-seller-kit .
+./gem-seller-kit -addr 127.0.0.1:8080 -data ./gem-seller-kit-artisan-shgs-co-data.json
+# then open http://127.0.0.1:8080 in your browser</pre>
+
+    <h2>What it stores, and who can read it</h2>
+    <p>One JSON file, written with owner-only permissions: your answers (including turnover and SC/ST or women status), your categories and products, and your bids. No Udyam number, caste certificate or other identity number is asked for. Anyone who can log in as you, or copy the file, can read it. The tool binds to loopback and makes no outbound network call: no account, no telemetry, no link to GeM.</p>
+
+    <h2>What it does not do</h2>
+    <ul>
+      <li>It does not connect to GeM, find bids, upload listings or submit anything. You do all of that on GeM.</li>
+      <li>It does not say you are eligible for anything. It says which of a rule's conditions your answers meet; the bid document and the buyer decide.</li>
+      <li>The listing sheet is this tool's own working layout, not GeM's upload format.</li>
+      <li>It does not price your products; for a fair price see the Living-Wage Craft Pricing Calculator in the catalog.</li>
+    </ul>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

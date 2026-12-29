@@ -1,0 +1,5 @@
+.tmp/
+*-data.json
+*.tmp-*
+.DS_Store
+/gem-seller-kit-artisan-shgs-co

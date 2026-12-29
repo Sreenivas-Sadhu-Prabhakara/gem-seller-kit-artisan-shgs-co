@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>GeM Seller Kit for Artisan SHGs &amp; Co-ops · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> GeM Seller Kit <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Craft · handicraft and handloom · India</p>
+    <h1>Sell to government buyers on GeM: listings, purchase preferences and bids</h1>
+    <p class="lede">For self-help groups, cooperatives and producer companies. Build each GeM listing against the category's own parameters, see which procurement preferences your answers meet and what certificate each needs, and keep every bid's deadline in front of you.</p>
+    <div class="who">
+      <span class="pill">Artisan SHGs, co-ops, producer companies, NRLM mentors</span>
+      <span class="pill reg">Public Procurement Policy for MSEs Order 2012 · GeM</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="watch" aria-pressed="true">Bid watchlist</button>
+    <button type="button" data-tab="elig" aria-pressed="false">Eligibility map</button>
+    <button type="button" data-tab="catalog" aria-pressed="false">Catalog builder</button>
+    <button type="button" data-tab="rules" aria-pressed="false">Rules &amp; figures</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── watchlist ───────── -->
+  <section class="card panel" id="panel-watch">
+    <h2>Bids you are watching, the ones that need you first</h2>
+    <p class="hint" id="now-line"></p>
+    <div class="counts" id="watch-counts"></div>
+    <div id="watch-list"></div>
+    <p class="empty" id="watch-empty" hidden>No bids on your watchlist. An empty list does not mean nothing is open: this tool never looks at GeM. Search the GeM bid list yourself and add each bid you might answer.</p>
+
+    <h3 class="sub" id="bid-form-title">Add a bid</h3>
+    <form id="bid-form" autocomplete="off">
+      <input type="hidden" id="b-id">
+      <div class="row2">
+        <div class="field">
+          <label for="b-number">Bid number <span class="hint">as GeM prints it</span></label>
+          <div class="inp"><input type="text" id="b-number" required placeholder="GEM/2027/B/0000000"></div>
+        </div>
+        <div class="field">
+          <label for="b-deadline">Bid end date and time <span class="hint">IST, as on the bid</span></label>
+          <div class="inp"><input type="datetime-local" id="b-deadline" required></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="b-title">What is being bought</label>
+        <div class="inp"><input type="text" id="b-title" placeholder="Item and quantity in the bid's own words"></div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="b-buyer">Buyer</label>
+          <div class="inp"><input type="text" id="b-buyer" placeholder="Office named on the bid"></div>
+        </div>
+        <div class="field">
+          <label for="b-buyertype">Kind of buyer</label>
+          <select id="b-buyertype"></select>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="b-category">GeM category of the bid <span class="hint">matched to your catalog, case and spaces ignored</span></label>
+          <div class="inp"><input type="text" id="b-category" list="cat-names"></div>
+          <datalist id="cat-names"></datalist>
+        </div>
+        <div class="field">
+          <label for="b-quantity">Quantity</label>
+          <div class="inp"><input type="text" id="b-quantity" placeholder="As the bid states it"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="b-value">Estimated value <span class="hint">rupees, if the bid states one</span></label>
+          <div class="inp has-pre"><span class="pre">Rs</span><input type="text" id="b-value" inputmode="decimal"></div>
+        </div>
+        <div class="field">
+          <label for="b-status">Where you stand</label>
+          <select id="b-status"></select>
+        </div>
+      </div>
+      <fieldset class="group">
+        <legend>What the bid document says <span class="hint">leave blank until you have read it</span></legend>
+        <div class="row2">
+          <div class="field"><label for="b-works">A works contract?</label><select id="b-works" data-yn></select></div>
+          <div class="field"><label for="b-nic">Item covered by an NIC code on your Udyam?</label><select id="b-nic" data-yn></select></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="b-joint">A joint-venture or consortium bid?</label><select id="b-joint" data-yn></select></div>
+          <div class="field"><label for="b-msepref">Bid offers MSE purchase preference?</label><select id="b-msepref" data-yn></select></div>
+        </div>
+      </fieldset>
+      <fieldset class="group">
+        <legend>After the bids are opened <span class="hint">for the L1 + 15% price match</span></legend>
+        <div class="row2">
+          <div class="field">
+            <label for="b-own">Your quoted total</label>
+            <div class="inp has-pre"><span class="pre">Rs</span><input type="text" id="b-own" inputmode="decimal"></div>
+          </div>
+          <div class="field">
+            <label for="b-l1">Lowest (L1) quoted total</label>
+            <div class="inp has-pre"><span class="pre">Rs</span><input type="text" id="b-l1" inputmode="decimal"></div>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="b-l1mse">Is the L1 bidder an MSE?</label><select id="b-l1mse" data-yn></select></div>
+          <div class="field"><label for="b-divisible">Can the quantity be split between suppliers?</label><select id="b-divisible" data-yn></select></div>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="b-notes">Notes</label>
+        <div class="inp"><input type="text" id="b-notes"></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save this bid</button>
+        <button class="btn ghost" type="button" id="bid-clear">Clear the form</button>
+      </div>
+      <p class="note">Every change to a bid's end time or status is added to its history with the time you recorded it. History is never edited.</p>
+    </form>
+  </section>
+
+  <!-- ───────── eligibility ───────── -->
+  <section class="card panel" id="panel-elig" hidden>
+    <h2>Which purchase preferences your answers meet</h2>
+    <p class="hint">Each row states the rule, its conditions and the certificate it needs. A condition you leave blank is never counted as met. The rows say what the rule says on your answers; the bid document and the buyer decide.</p>
+
+    <h3 class="sub">About your group</h3>
+    <form id="profile-form" autocomplete="off">
+      <div class="row2">
+        <div class="field">
+          <label for="pf-name">Name of the group <span class="hint">optional</span></label>
+          <div class="inp"><input type="text" id="pf-name"></div>
+        </div>
+        <div class="field">
+          <label for="pf-entity">Business form</label>
+          <select id="pf-entity"></select>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="pf-udyam">Registered on Udyam?</label><select id="pf-udyam" data-yn></select></div>
+        <div class="field"><label for="pf-makes">Makes the goods itself (not a trader or agent)?</label><select id="pf-makes" data-yn></select></div>
+      </div>
+      <div class="row3">
+        <div class="field">
+          <label for="pf-invest">Investment in plant, machinery or equipment</label>
+          <div class="inp has-pre"><span class="pre">Rs</span><input type="text" id="pf-invest" inputmode="decimal"></div>
+        </div>
+        <div class="field">
+          <label for="pf-turnover">Turnover, whole year</label>
+          <div class="inp has-pre"><span class="pre">Rs</span><input type="text" id="pf-turnover" inputmode="decimal"></div>
+        </div>
+        <div class="field">
+          <label for="pf-exports">Of which export sales</label>
+          <div class="inp has-pre"><span class="pre">Rs</span><input type="text" id="pf-exports" inputmode="decimal"></div>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="pf-scstprop">Proprietor is SC/ST? <span class="hint">proprietorship</span></label><select id="pf-scstprop" data-yn></select></div>
+        <div class="field">
+          <label for="pf-scstshare">SC/ST share <span class="hint">partnership or company</span></label>
+          <div class="inp has-suf"><input type="text" id="pf-scstshare" inputmode="decimal"><span class="suf">%</span></div>
+        </div>
+        <div class="field"><label for="pf-udyamscst">Udyam shows SC/ST status?</label><select id="pf-udyamscst" data-yn></select></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="pf-udyamwomen">Udyam shows women ownership?</label><select id="pf-udyamwomen" data-yn></select></div>
+        <div class="field"><label for="pf-women">Women entrepreneur or women SHG?</label><select id="pf-women" data-yn></select></div>
+        <div class="field"><label for="pf-dpiit">DPIIT-recognised startup?</label><select id="pf-dpiit" data-yn></select></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save these answers</button>
+      </div>
+      <p class="note">No Udyam number, caste certificate or other identity number is asked for or stored. Udyam registration is free: use only udyamregistration.gov.in and pay nobody for it.</p>
+    </form>
+
+    <h3 class="sub">The map</h3>
+    <div class="row2">
+      <div class="field">
+        <label for="elig-bid">For which bid</label>
+        <select id="elig-bid"></select>
+      </div>
+      <div class="field btnfield">
+        <button class="btn ghost" type="button" id="elig-print">Print the map</button>
+      </div>
+    </div>
+    <div id="elig-body"></div>
+  </section>
+
+  <!-- ───────── catalog ───────── -->
+  <section class="card panel" id="panel-catalog" hidden>
+    <h2>Build each GeM listing against its category</h2>
+    <p class="hint">This tool ships no GeM category and no specification list: GeM's categories and parameters change, and a list that looked official but was wrong would cost you rejected listings. Open the category on GeM, copy its name and parameters here exactly, and the tool checks every product against them.</p>
+
+    <h3 class="sub">Your products</h3>
+    <div id="product-list"></div>
+    <p class="empty" id="product-empty" hidden>No products yet. Add a category first, then a product in it.</p>
+    <div class="btnrow">
+      <a class="btn ghost" href="api/listing.csv" download="gem-listing-working-sheet.csv">Download the working sheet (CSV)</a>
+      <button class="btn ghost" type="button" id="catalog-print">Print the working sheet</button>
+    </div>
+    <p class="note" id="listing-notice"></p>
+
+    <h3 class="sub" id="product-form-title">Add a product</h3>
+    <form id="product-form" autocomplete="off">
+      <input type="hidden" id="pr-id">
+      <div class="row2">
+        <div class="field">
+          <label for="pr-category">Category</label>
+          <select id="pr-category"></select>
+        </div>
+        <div class="field">
+          <label for="pr-title">Product title</label>
+          <div class="inp"><input type="text" id="pr-title"></div>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="field">
+          <label for="pr-hsn">HSN code <span class="hint">4, 6 or 8 digits</span></label>
+          <div class="inp"><input type="text" id="pr-hsn" inputmode="numeric"></div>
+        </div>
+        <div class="field">
+          <label for="pr-mrp">MRP, per unit</label>
+          <div class="inp has-pre"><span class="pre">Rs</span><input type="text" id="pr-mrp" inputmode="decimal"></div>
+        </div>
+        <div class="field">
+          <label for="pr-offer">Offer price, per unit</label>
+          <div class="inp has-pre"><span class="pre">Rs</span><input type="text" id="pr-offer" inputmode="decimal"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="pr-unit">Unit of sale</label>
+          <div class="inp"><input type="text" id="pr-unit" placeholder="piece, pair, set, metre"></div>
+        </div>
+        <div class="field">
+          <label for="pr-stock">Stock <span class="hint">whole units</span></label>
+          <div class="inp"><input type="text" id="pr-stock" inputmode="numeric"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="pr-origin">Country of origin</label>
+          <div class="inp"><input type="text" id="pr-origin"></div>
+        </div>
+        <div class="field">
+          <label for="pr-local">Local content</label>
+          <div class="inp has-suf"><input type="text" id="pr-local" inputmode="decimal"><span class="suf">%</span></div>
+        </div>
+      </div>
+      <div id="pr-specs"></div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save this product</button>
+        <button class="btn ghost" type="button" id="product-clear">Clear the form</button>
+      </div>
+      <p class="note">An incomplete product is saved, so a listing can be built up over days; the list above says what is still missing. The fields above the specifications are this tool's own working list, not GeM's form: check them against the GeM screen.</p>
+    </form>
+
+    <h3 class="sub">Categories copied from GeM</h3>
+    <div id="category-list"></div>
+    <p class="empty" id="category-empty" hidden>No categories yet.</p>
+
+    <h3 class="sub" id="category-form-title">Add a category</h3>
+    <form id="category-form" autocomplete="off">
+      <input type="hidden" id="c-id">
+      <div class="field">
+        <label for="c-name">Category name <span class="hint">exactly as GeM shows it</span></label>
+        <div class="inp"><input type="text" id="c-name"></div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="c-craft">Craft</label>
+          <select id="c-craft">
+            <option value="">Choose</option>
+            <option value="handloom">Handloom</option>
+            <option value="handicraft">Handicraft</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="c-source">Copied from <span class="hint">where and on what date</span></label>
+          <div class="inp"><input type="text" id="c-source" placeholder="GeM category page, viewed on (date)"></div>
+        </div>
+      </div>
+      <div id="c-params"></div>
+      <div class="btnrow">
+        <button class="btn ghost" type="button" id="c-add-param">Add a parameter</button>
+      </div>
+      <div id="c-impact"></div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit" id="c-save">Save this category</button>
+        <button class="btn ghost" type="button" id="category-clear">Clear the form</button>
+      </div>
+    </form>
+
+    <h3 class="sub">What GeM keeps from an order</h3>
+    <p class="hint">The GeM transaction charge on one order, at the figures under Rules &amp; figures.</p>
+    <div class="row2">
+      <div class="field">
+        <label for="charge-value">Order value</label>
+        <div class="inp has-pre"><span class="pre">Rs</span><input type="text" id="charge-value" inputmode="decimal"></div>
+      </div>
+      <div class="field btnfield">
+        <button class="btn primary" type="button" id="charge-run">Work it out</button>
+      </div>
+    </div>
+    <div id="charge-body" aria-live="polite"></div>
+  </section>
+
+  <!-- ───────── rules ───────── -->
+  <section class="card panel" id="panel-rules" hidden>
+    <h2>The rules and figures this tool uses</h2>
+    <p class="hint">Every figure is editable, so you can correct it when a rule changes. A figure you have changed is marked. Rules this tool could not source are marked unverified, and any answer that relies on one says so.</p>
+
+    <h3 class="sub">Figures</h3>
+    <form id="params-form" autocomplete="off">
+      <div id="params-body"></div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save these figures</button>
+        <button class="btn ghost" type="button" id="params-reset">Back to the shipped figures</button>
+      </div>
+    </form>
+
+    <h3 class="sub">Rules</h3>
+    <div id="rules-body"></div>
+
+    <h3 class="sub">Where your data lives</h3>
+    <p class="hint">Everything is in one JSON file on this machine, readable only by your own user account (and by anyone who can log in as you or copy the file). Back it up by copying that file. Nothing is sent anywhere.</p>
+    <pre tabindex="0" id="data-file"></pre>
+
+    <h3 class="sub">Other Open MSME tools for craft sellers</h3>
+    <p class="hint">Plain text to copy into your browser; this tool makes no outbound request.</p>
+    <pre tabindex="0">Living-Wage Craft Pricing Calculator      https://sreenivas-sadhu-prabhakara.github.io/living-wage-craft-pricing-calculator/
+Client-Side Craft Photo Studio            https://sreenivas-sadhu-prabhakara.github.io/client-side-craft-photo-studio/
+Wholesale Linesheet Generator             https://sreenivas-sadhu-prabhakara.github.io/wholesale-linesheet-generator/
+Multi-Marketplace Listing Exporter        https://sreenivas-sadhu-prabhakara.github.io/multi-marketplace-listing-exporter/
+India Artisan Formalization Navigator     https://sreenivas-sadhu-prabhakara.github.io/india-artisan-formalization-navigator/
+GI Tag Eligibility &amp; Filing Navigator     https://sreenivas-sadhu-prabhakara.github.io/gi-tag-eligibility-filing-navigator/
+Order-Based Working-Capital Planner       https://sreenivas-sadhu-prabhakara.github.io/order-based-working-capital-planner/
+Udyam Benefit &amp; Tender-Eligibility Checker https://sreenivas-sadhu-prabhakara.github.io/udyam-benefit-tender-eligibility-checker/
+TReDS Eligibility &amp; Upload Pack Builder  https://sreenivas-sadhu-prabhakara.github.io/treds-eligibility-upload-pack-builder/</pre>
+
+    <h3 class="sub">Official portals</h3>
+    <pre tabindex="0">Government e-Marketplace (GeM)     https://gem.gov.in
+Udyam registration (free)          https://udyamregistration.gov.in</pre>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>No network access. No accounts. Your data stays on this machine.</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
